@@ -1,0 +1,12 @@
+{
+  "name": "amer-karim-work-energy-power",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Work, kinetic and potential energy, power, efficiency and braking distance for Thanawiya mechanics, by Amer Karim",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "author": "Amer Karim"
+}

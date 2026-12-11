@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Work, Energy and Power</title>
+<style>
+:root{--ink:#13212c;--muted:#5b7085;--line:#d8e1e8;--bg:#f5f8fa;--accent:#0b6f9c;--warn:#a3231b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+header{background:var(--ink);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#b9cddc;font-size:.9rem}
+main{max-width:920px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+h2{margin:0 0 10px;font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:4px}
+input{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fbfdfe;direction:ltr;text-align:left}
+.hint{color:var(--muted);font-size:.82rem;margin:6px 0 0}
+button{font:inherit;font-weight:600;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 18px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:right}
+td.num{font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.err{color:var(--warn);font-weight:600}
+footer{color:var(--muted);font-size:.82rem;text-align:center;padding:8px 0 24px}
+</style>
+<header>
+  <h1>Amer Karim — Work, Energy and Power</h1>
+  <p>الشغل وطاقة الحركة وطاقة الوضع والقدرة والكفاءة ومسافة الفرملة</p>
+</header>
+<main>
+<section>
+  <h2>1) الشغل W = F d cos θ</h2>
+  <div class="grid">
+    <div><label for="wf">القوة F (N)</label><input id="wf" value="10"></div>
+    <div><label for="wd">الإزاحة d (m)</label><input id="wd" value="5"></div>
+    <div><label for="wa">الزاوية بين القوة والإزاحة (°)</label><input id="wa" value="60"></div>
+  </div>
+  <p class="hint">لو الزاوية 90 درجة الشغل صفر، ولو 180 الشغل سالب.</p>
+  <p style="margin-top:12px"><button onclick="runWork()">احسب الشغل</button></p>
+  <div id="wout"></div>
+</section>
+
+<section>
+  <h2>2) طاقة الحركة KE = ½ m v²</h2>
+  <div class="grid">
+    <div><label for="km">الكتلة m (kg)</label><input id="km" value="2"></div>
+    <div><label for="kv">السرعة v (m/s)</label><input id="kv" value="3"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runKE()">احسب طاقة الحركة</button></p>
+  <div id="kout"></div>
+</section>
+
+<section>
+  <h2>3) طاقة الوضع والسقوط</h2>
+  <div class="grid">
+    <div><label for="pm">الكتلة m (kg)</label><input id="pm" value="3"></div>
+    <div><label for="ph">الارتفاع h (m)</label><input id="ph" value="5"></div>
+    <div><label for="pg">g (m/s²)</label><input id="pg" value="9.8"></div>
+  </div>
+  <p class="hint">طاقة الوضع = m g h، والسرعة بعد السقوط من ارتفاع h هي √(2gh).</p>
+  <p style="margin-top:12px"><button onclick="runPE()">احسب</button></p>
+  <div id="pout"></div>
+</section>
+
+<section>
+  <h2>4) القدرة والكفاءة</h2>
+  <div class="grid">
+    <div><label for="pw">الشغل أو الطاقة (J)</label><input id="pw" value="600"></div>
+    <div><label for="pt">الزمن (s)</label><input id="pt" value="300"></div>
+    <div><label for="pu">الطاقة المفيدة (J)</label><input id="pu" value="300"></div>
+    <div><label for="ptot">الطاقة الداخلة (J)</label><input id="ptot" value="400"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runPower()">احسب القدرة والكفاءة</button></p>
+  <div id="qout"></div>
+</section>
+
+<section>
+  <h2>5) مسافة الفرملة</h2>
+  <div class="grid">
+    <div><label for="bm">الكتلة m (kg)</label><input id="bm" value="1000"></div>
+    <div><label for="bv">السرعة v (m/s)</label><input id="bv" value="20"></div>
+    <div><label for="bf">قوة الفرملة (N)</label><input id="bf" value="5000"></div>
+  </div>
+  <p class="hint">مسافة الفرملة = طاقة الحركة ÷ قوة الفرملة، فلما السرعة تتضاعف المسافة تبقى أربع مرات.</p>
+  <p style="margin-top:12px"><button onclick="runBrake()">احسب المسافة</button></p>
+  <div id="bout"></div>
+</section>
+<footer>Amer Karim · الشغل والطاقة والقدرة · g = 9.8 m/s²</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function row(t, v) { return '<tr><th>' + t + '</th><td class="num">' + v + '</td></tr>'; }
+function show(id, rows) { document.getElementById(id).innerHTML = '<table>' + rows.join('') + '</table>'; }
+function fail(id, e) { document.getElementById(id).innerHTML = '<p class="err">' + e.message + '</p>'; }
+function num(x) { return Number(x).toLocaleString('en-US', { maximumFractionDigits: 4 }); }
+function v(id) { return document.getElementById(id).value; }
+
+function runWork() {
+  try {
+    var w = WorkEnergy.work(v('wf'), v('wd'), v('wa'));
+    show('wout', [row('الشغل W', num(w) + ' J'), row('بالكيلوجول', num(w / 1000) + ' kJ')]);
+  } catch (e) { fail('wout', e); }
+}
+
+function runKE() {
+  try {
+    var ke = WorkEnergy.kineticEnergy(v('km'), v('kv'));
+    show('kout', [row('طاقة الحركة KE', num(ke) + ' J'), row('السرعة اللازمة لنفس الطاقة لو الكتلة اتضاعفت', num(WorkEnergy.speedFromKE(ke, 2 * Number(v('km')))) + ' m/s')]);
+  } catch (e) { fail('kout', e); }
+}
+
+function runPE() {
+  try {
+    var b = WorkEnergy.fallBalance(v('pm'), v('ph'), v('pg'));
+    show('pout', [row('طاقة الوضع', num(b.potentialEnergy) + ' J'), row('السرعة بعد السقوط', num(b.speed) + ' m/s'), row('طاقة الحركة عند الأرض', num(b.kineticEnergy) + ' J'), row('الفرق بين الطاقتين', num(b.difference) + ' J')]);
+  } catch (e) { fail('pout', e); }
+}
+
+function runPower() {
+  try {
+    show('qout', [row('القدرة', num(WorkEnergy.power(v('pw'), v('pt'))) + ' W'), row('الكفاءة', num(WorkEnergy.efficiencyPercent(v('pu'), v('ptot'))) + ' %')]);
+  } catch (e) { fail('qout', e); }
+}
+
+function runBrake() {
+  try {
+    var d = WorkEnergy.brakingDistance(v('bm'), v('bv'), v('bf'));
+    var twice = WorkEnergy.brakingDistance(v('bm'), 2 * Number(v('bv')), v('bf'));
+    show('bout', [row('مسافة الفرملة', num(d) + ' m'), row('لو السرعة اتضاعفت', num(twice) + ' m')]);
+  } catch (e) { fail('bout', e); }
+}
+</script>
+</html>
